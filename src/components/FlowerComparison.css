@@ -1,0 +1,177 @@
+.flower-comparison {
+    background: linear-gradient(to bottom,
+            rgba(255, 248, 220, 0.8) 0%,
+            rgba(255, 228, 225, 0.9) 100%);
+    position: relative;
+    padding: 5rem 2rem;
+}
+
+.section-title {
+    text-align: center;
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.flower-card {
+    position: relative;
+    background: var(--cream-white);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.5s ease;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.fade-in-card {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.flower-emoji {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+}
+
+.flower-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--hot-pink);
+    margin-bottom: 1rem;
+}
+
+.flower-description {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Card Specific Styles */
+.sunflower-card {
+    border: 2px solid var(--sunflower-yellow);
+}
+
+.sunflower-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.5);
+}
+
+.sunflower-card:hover .card-glow {
+    opacity: 1;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.3), transparent);
+}
+
+.sunflower-card:hover .flower-emoji {
+    transform: rotate(20deg) scale(1.2);
+    animation: float 2s ease-in-out infinite;
+}
+
+.lily-card {
+    border: 2px solid var(--blush-pink);
+}
+
+.lily-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(255, 105, 180, 0.5);
+}
+
+.lily-card:hover .card-glow {
+    opacity: 1;
+    background: radial-gradient(circle at center, rgba(255, 182, 193, 0.4), transparent);
+}
+
+.lily-card:hover .flower-emoji {
+    transform: scale(1.2);
+    animation: float 2s ease-in-out infinite 0.2s;
+}
+
+.rose-card {
+    border: 2px solid var(--soft-coral);
+}
+
+.rose-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(255, 127, 127, 0.5);
+}
+
+.rose-card:hover .card-glow {
+    opacity: 1;
+    background: radial-gradient(circle at center, rgba(255, 127, 127, 0.3), transparent);
+}
+
+.rose-card:hover .flower-emoji {
+    transform: rotate(-20deg) scale(1.2);
+    animation: float 2s ease-in-out infinite 0.4s;
+}
+
+.rose-card:hover .petal-effect .mini-petal {
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+/* Card Effects */
+.card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.petal-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.mini-petal {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--sunflower-yellow);
+    border-radius: 50%;
+    opacity: 0;
+    top: calc(15% + var(--i) * 10%);
+    left: calc(50% + (var(--i) - 3) * 15%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .flowers-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .flower-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .flower-emoji {
+        font-size: 4rem;
+    }
+
+    .flower-title {
+        font-size: 1.5rem;
+    }
+}

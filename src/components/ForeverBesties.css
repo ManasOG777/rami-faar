@@ -1,0 +1,168 @@
+.forever-besties {
+    background: linear-gradient(to bottom,
+            rgba(255, 248, 220, 0.9) 0%,
+            rgba(255, 182, 193, 0.6) 100%);
+    padding: 5rem 2rem;
+    position: relative;
+}
+
+.floral-arch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    pointer-events: none;
+}
+
+.arch-flower {
+    position: absolute;
+    font-size: 3rem;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(255, 182, 193, 0.6));
+}
+
+.arch-flower.left.top {
+    left: 10%;
+    top: 15%;
+    animation-delay: 0s;
+}
+
+.arch-flower.left.middle {
+    left: 5%;
+    top: 50%;
+    animation-delay: 0.5s;
+}
+
+.arch-flower.left.bottom {
+    left: 10%;
+    bottom: 15%;
+    animation-delay: 1s;
+}
+
+.arch-flower.right.top {
+    right: 10%;
+    top: 15%;
+    animation-delay: 1.5s;
+}
+
+.arch-flower.right.middle {
+    right: 5%;
+    top: 50%;
+    animation-delay: 2s;
+}
+
+.arch-flower.right.bottom {
+    right: 10%;
+    bottom: 15%;
+    animation-delay: 2.5s;
+}
+
+.arch-flower.center.top {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 5%;
+    font-size: 4rem;
+    animation-delay: 3s;
+}
+
+.besties-content {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.heartbeat-line {
+    width: 100%;
+    max-width: 400px;
+    color: var(--hot-pink);
+}
+
+.heartbeat-svg {
+    width: 100%;
+    height: 40px;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.besties-box {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 4rem 3rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--hot-pink);
+    box-shadow: 0 15px 50px rgba(255, 105, 180, 0.4);
+    animation: fadeInUp 1s ease-out;
+}
+
+.besties-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+.besties-subtitle {
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--hot-pink);
+    margin: 0;
+}
+
+.sparkle-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.besties-sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, white, var(--sunflower-yellow));
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+    box-shadow: 0 0 15px var(--sunflower-yellow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .besties-box {
+        padding: 3rem 2rem;
+    }
+
+    .arch-flower {
+        font-size: 2rem;
+    }
+
+    .arch-flower.center.top {
+        font-size: 2.5rem;
+    }
+
+    .heartbeat-line {
+        max-width: 300px;
+    }
+
+    .besties-title {
+        font-size: 2rem;
+    }
+
+    .besties-subtitle {
+        font-size: 1.3rem;
+    }
+}

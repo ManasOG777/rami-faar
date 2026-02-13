@@ -1,0 +1,144 @@
+.photo-gallery {
+    background: linear-gradient(to bottom,
+            rgba(230, 230, 250, 0.5) 0%,
+            rgba(255, 248, 220, 0.8) 100%);
+    padding: 5rem 2rem;
+}
+
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+.polaroid {
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px) rotate(0deg);
+}
+
+.fade-in-polaroid {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.polaroid:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.polaroid:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.polaroid:hover {
+    transform: translateY(-15px) rotate(0deg) scale(1.05);
+    z-index: 10;
+}
+
+.polaroid-frame {
+    background: white;
+    padding: 1.5rem 1.5rem 3rem 1.5rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.polaroid:hover .polaroid-frame {
+    box-shadow: 0 15px 50px rgba(255, 105, 180, 0.4);
+}
+
+.photo-container {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: linear-gradient(135deg,
+            rgba(255, 215, 0, 0.1) 0%,
+            rgba(255, 182, 193, 0.1) 100%);
+    border: 2px dashed var(--blush-pink);
+    border-radius: 3px;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.polaroid:hover .photo-container img {
+    transform: scale(1.1);
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.photo-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.photo-placeholder p {
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.photo-hint {
+    font-size: 0.85rem !important;
+    color: #aaa !important;
+}
+
+.photo-caption {
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    color: var(--hot-pink);
+    text-align: center;
+    margin-top: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.photo-decoration {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    animation: rotate 10s linear infinite;
+    filter: drop-shadow(0 2px 8px rgba(255, 182, 193, 0.5));
+}
+
+.deco-flower {
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .photos-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .polaroid {
+        max-width: 400px;
+    }
+
+    .photo-icon {
+        font-size: 2.5rem;
+    }
+}

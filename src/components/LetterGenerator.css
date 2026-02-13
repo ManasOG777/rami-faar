@@ -1,0 +1,188 @@
+.letter-generator {
+    background: linear-gradient(135deg,
+            rgba(255, 248, 220, 0.9) 0%,
+            rgba(255, 228, 225, 0.8) 100%);
+    padding: 5rem 2rem;
+}
+
+.letter-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.letter-prompt {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.envelope {
+    font-size: 6rem;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 20px rgba(255, 215, 0, 0.4));
+}
+
+.envelope-flap {
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+.generate-btn {
+    font-size: 1.5rem;
+    padding: 1.2rem 3rem;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.letter-paper {
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 248, 220, 0.9) 100%);
+    padding: 4rem 3rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border: 2px solid var(--blush-pink);
+    animation: fadeIn 0.8s ease-out;
+
+    /* Paper texture effect */
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 30px,
+            rgba(255, 182, 193, 0.1) 30px,
+            rgba(255, 182, 193, 0.1) 31px);
+}
+
+.paper-decoration {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: float 4s ease-in-out infinite;
+}
+
+.paper-decoration.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.paper-decoration.top-right {
+    top: 20px;
+    right: 20px;
+    animation-delay: 0.5s;
+}
+
+.paper-decoration.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    animation-delay: 1s;
+}
+
+.paper-decoration.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    animation-delay: 1.5s;
+}
+
+.letter-content {
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    line-height: 2;
+    color: #333;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.letter-content::-webkit-scrollbar-track {
+    background: rgba(255, 182, 193, 0.2);
+    border-radius: 10px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: var(--blush-pink);
+    border-radius: 10px;
+}
+
+.letter-line {
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.typing-effect .letter-line:nth-child(n) {
+    animation-delay: calc(0.1s * var(--line-index, 0));
+}
+
+/* Create animation delays for each line */
+.typing-effect .letter-line:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.typing-effect .letter-line:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-effect .letter-line:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.typing-effect .letter-line:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.typing-effect .letter-line:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.typing-effect .letter-line:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.typing-effect .letter-line:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.typing-effect .letter-line:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+.typing-effect .letter-line:nth-child(9) {
+    animation-delay: 0.9s;
+}
+
+.typing-effect .letter-line:nth-child(10) {
+    animation-delay: 1s;
+}
+
+.typing-effect .letter-line:nth-child(n+11) {
+    animation-delay: calc(1s + (0.1s * (var(--n) - 10)));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .letter-paper {
+        padding: 2.5rem 2rem;
+    }
+
+    .letter-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .envelope {
+        font-size: 4rem;
+    }
+
+    .generate-btn {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+    }
+
+    .paper-decoration {
+        font-size: 1.5rem;
+    }
+}

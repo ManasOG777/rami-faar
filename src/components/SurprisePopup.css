@@ -1,0 +1,221 @@
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.confetti-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -50px;
+    animation: confettiFall linear forwards;
+}
+
+.confetti.petal {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, var(--blush-pink), var(--hot-pink)) !important;
+    border-radius: 50% 0 50% 0;
+}
+
+.popup-content {
+    position: relative;
+    background: linear-gradient(135deg,
+            rgba(255, 248, 220, 0.98) 0%,
+            rgba(255, 228, 225, 0.98) 100%);
+    border-radius: var(--radius-lg);
+    padding: 4rem 3rem;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.5);
+    border: 3px solid var(--hot-pink);
+    animation: bloom 0.8s ease-out;
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--hot-pink);
+    color: white;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+.close-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: var(--soft-coral);
+}
+
+.popup-message {
+    position: relative;
+    z-index: 10;
+}
+
+.surprise-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.flower-animation {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0 3rem 0;
+}
+
+.growing-flower {
+    font-size: 4rem;
+    display: inline-block;
+    animation: bloom 1.5s ease-out;
+    filter: drop-shadow(0 5px 20px rgba(255, 215, 0, 0.6));
+}
+
+.growing-flower:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.growing-flower:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.growing-flower:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.hug-btn {
+    font-size: 1.5rem;
+    padding: 1.2rem 3rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Heart Explosion */
+.hearts-explosion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: heartExplode 2s ease-out forwards;
+    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+}
+
+@keyframes heartExplode {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) translateX(calc(cos(var(--angle)) * 400px)) translateY(calc(sin(var(--angle)) * 400px)) rotate(720deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Glowing Screen Effect */
+.glow-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center,
+            rgba(255, 215, 0, 0.4) 0%,
+            rgba(255, 105, 180, 0.3) 50%,
+            transparent 100%);
+    pointer-events: none;
+    z-index: 9998;
+    animation: glowScreen 3s ease-out;
+}
+
+@keyframes glowScreen {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .popup-content {
+        padding: 3rem 2rem;
+    }
+
+    .surprise-title {
+        font-size: 1.5rem;
+    }
+
+    .growing-flower {
+        font-size: 3rem;
+    }
+
+    .flower-animation {
+        gap: 1rem;
+    }
+
+    .hug-btn {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+    }
+}
